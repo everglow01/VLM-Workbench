@@ -173,8 +173,8 @@ class MainWindow(QMainWindow):
         self._setup_shortcuts()
 
     def _setup_shortcuts(self):
-        QShortcut(QKeySequence("Ctrl+O"), self, activated=self._open_image)
-        QShortcut(QKeySequence("Ctrl+Return"), self, activated=self._shortcut_analyze)
+        QShortcut(QKeySequence("Ctrl+O"), self, activated=self._open_image) # pyright: ignore[reportCallIssue]
+        QShortcut(QKeySequence("Ctrl+Return"), self, activated=self._shortcut_analyze)  # type: ignore
         QShortcut(QKeySequence("Ctrl+E"), self, activated=self.result_panel._export)  # type: ignore[attr-defined]
 
     def _open_image(self):
