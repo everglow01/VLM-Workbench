@@ -19,17 +19,19 @@ class ApiConfigDialog(QDialog):
             cfg.get("base_url", "https://dashscope.aliyuncs.com/compatible-mode/v1")
         )
         self.model_edit = QLineEdit(cfg.get("model", "qwen-vl-plus"))
+        self.summary_model_edit = QLineEdit(cfg.get("summary_model", "qwen-plus"))
 
         form = QFormLayout()
         form.addRow("API Key:", self.api_key_edit)
         form.addRow("Base URL:", self.base_url_edit)
-        form.addRow("Model:", self.model_edit)
+        form.addRow("Vision Model:", self.model_edit)
+        form.addRow("Summary Model:", self.summary_model_edit)
 
         buttons = QDialogButtonBox(
             QDialogButtonBox.Ok | QDialogButtonBox.Cancel
         )
-        buttons.accepted.connect(self._on_accept)  # type: ignore[attr-defined]
-        buttons.rejected.connect(self.reject)  # type: ignore[attr-defined]
+        buttons.accepted.connect(self._on_accept) # type: ignore
+        buttons.rejected.connect(self.reject) # type: ignore
 
         layout = QVBoxLayout(self)
         layout.addLayout(form)
@@ -40,5 +42,6 @@ class ApiConfigDialog(QDialog):
             "api_key": self.api_key_edit.text().strip(),
             "base_url": self.base_url_edit.text().strip(),
             "model": self.model_edit.text().strip(),
+            "summary_model": self.summary_model_edit.text().strip(),
         })
         self.accept()

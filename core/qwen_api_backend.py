@@ -46,7 +46,7 @@ class QwenAPIBackend(BaseVLMBackend):
     def is_available(self) -> bool:
         return bool(self.api_key and self.base_url and self.model)
 
-    def analyze(self, image_b64: str, prompt: str) -> dict:
+    def analyze(self, image_b64: str, prompt: str) -> tuple[dict, dict | None]:
         response = self.client.chat.completions.create(
             model=self.model,
             messages=[
@@ -65,4 +65,11 @@ class QwenAPIBackend(BaseVLMBackend):
             ],
         )
         text = response.choices[0].message.content
-        return _parse_json_lenient(text)
+        usage = None
+        if response.usage is not None:
+            usage = {
+                "prompt_tokens": response.usage.prompt_tokens,
+                "completion_tokens": response.usage.completion_tokens,
+                "total_tokens": response.usage.total_tokens,
+            }
+        return _parse_json_lenient(text), usage
